@@ -1,0 +1,16 @@
+modes:
+  economy: {image: flux, tts: kokoro, animation: ffmpeg, alignment: whisper, renderer: ffmpeg}
+  balanced: {image: flux_kontext, tts: kokoro, animation: wan, alignment: whisperx, renderer: ffmpeg}
+  premium: {image: flux_kontext, tts: elevenlabs, animation: wan, alignment: whisperx, renderer: ffmpeg}
+providers:
+  flux: {kind: image, implementation: "src.modal_workers.image_worker:FluxWorker.generate", factory: true, resource: "gpu:A100-80GB", external_paid_api: false, modal_gpu: true}
+  flux_kontext: {kind: image, implementation: "src.modal_workers.image_worker:FluxKontextWorker.generate", factory: true, resource: "gpu:A100-80GB", external_paid_api: false, modal_gpu: true, reference_conditioned: true}
+  sdxl_ip_adapter: {kind: image, implementation: "src.modal_workers.image_worker:SDXLIPAdapterWorker.generate", factory: true, resource: "gpu:A100-80GB", external_paid_api: false, modal_gpu: true, reference_conditioned: true}
+  gemini: {kind: image, implementation: "src.modal_workers.external_image_worker:generate_gemini_image", factory: false, resource: external, external_paid_api: true, modal_gpu: false}
+  kokoro: {kind: tts, external_paid_api: false, modal_gpu: false}
+  elevenlabs: {kind: tts, external_paid_api: true, secret: elevenlabs-secret}
+  wan: {kind: animation, implementation: "src.modal_workers.video_worker:WanWorker.animate", factory: true, resource: "gpu:A100-80GB", external_paid_api: false, modal_gpu: true}
+  kling: {external_paid_api: true, asynchronous: true}
+  seedance: {external_paid_api: true, asynchronous: true}
+  ffmpeg: {kind: renderer, external_paid_api: false, modal_gpu: false}
+  remotion: {kind: renderer, external_paid_api: false, modal_gpu: false}

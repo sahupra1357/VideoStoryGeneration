@@ -1,0 +1,66 @@
+# Secrets and local configuration (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Python environments, caches and build output
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Node / Remotion
+node_modules/
+remotion/out/
+remotion/build/
+
+# Local production state
+*.sqlite3
+*.sqlite3-journal
+*.lock
+!uv.lock
+
+# Generated productions, downloads and backups
+output/*
+!output/.gitkeep
+
+# Sidecar records written by `video-studio from-md`
+input/*.source.json
+
+# Local-only assets (fonts/music/SFX may be licensed)
+assets/fonts/*
+assets/music/*
+assets/sound_effects/*
+!assets/**/.gitkeep
+
+# Generated or private media
+*.mp4
+*.mov
+*.webm
+*.gif
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+
+# Private working notes (not for the repository)
+VideoStoryGeneration_MODAL_MASTER.md
+Implemented.md
+Audits.md
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.bak

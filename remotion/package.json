@@ -1,0 +1,14 @@
+{
+  "name": "video-story-generation-remotion",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {"render": "remotion render"},
+  "dependencies": {
+    "@remotion/cli": "4.0.373",
+    "@remotion/media": "4.0.373",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.373"
+  },
+  "devDependencies": {"typescript": "5.9.3"}
+}

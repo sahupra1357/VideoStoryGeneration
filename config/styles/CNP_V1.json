@@ -1,0 +1,8 @@
+{
+  "style_id": "CNP_V1",
+  "style_name": "Cinematic Nostalgic Philosophy",
+  "version": "1.0",
+  "master_style_prompt": "Nostalgic cinematic 2D illustration, vintage Japanese animated film-inspired aesthetics, sophisticated semi-realistic illustrated character design, hand-painted gouache environmental backgrounds, painterly digital illustration, subtle watercolor and paper textures, organic imperfect edges, natural human proportions, understated facial features, restrained emotional expressions, muted desaturated cinematic color palette, atmospheric perspective, soft cinematic lighting, meaningful negative space, emotionally expressive environmental storytelling, introspective philosophical atmosphere, subtle analog 35mm film grain, matte color grading, timeless everyday environments, quiet visual poetry, vertical 9:16 cinematic composition, high-quality artistic illustration, no text, no logo, no watermark.",
+  "master_negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+  "palette": ["#172831", "#344D40", "#78949E", "#D1C0A3", "#B4775B", "#AF4230", "#292827", "#626C46", "#C69A60", "#43576B"]
+}

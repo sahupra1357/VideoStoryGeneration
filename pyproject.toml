@@ -1,0 +1,45 @@
+[project]
+name = "video-story-generation"
+version = "0.1.0"
+description = "Manifest-driven, recoverable short-form video production on Modal"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "httpx>=0.28,<1",
+  "modal>=1.5,<2",
+  "pillow>=11,<13",
+  "pydantic>=2.11,<3",
+  "python-dotenv>=1.1,<2",
+  "pyyaml>=6,<7",
+  "rich>=14,<15",
+  "tenacity>=9,<10",
+  "typer>=0.16,<1",
+  "fastapi>=0.119,<1",
+  "uvicorn>=0.37,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.4,<10", "pytest-cov>=6,<8", "ruff>=0.12,<1"]
+
+[project.scripts]
+video-studio = "src.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".uv-cache", ".venv", "output"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["B008", "B905", "E501", "S101", "S603", "S607"]

@@ -1,0 +1,843 @@
+{
+  "schema_version": "1.0",
+  "project_id": "CNP_T05_001",
+  "video_title": "The Doors That Lock From the Other Side",
+  "topic_category": "Philosophical Short / Cinematic Nostalgic Essay",
+  "emotional_mood": "Tender melancholy with a quiet ache — grief for moments that never announced themselves.",
+  "storytelling_format": "Second-person voiceover over slow-motion footage of utterly ordinary scenes, ending on one held frame that slowly desaturates.",
+  "target_duration_seconds": 54.0,
+  "aspect_ratio": "9:16",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 24,
+  "visual_style_id": "CNP_V1",
+  "visual_style_version": "1.0",
+  "master_style_prompt": "Nostalgic cinematic 2D illustration, vintage Japanese animated film-inspired aesthetics, sophisticated semi-realistic illustrated character design, hand-painted gouache environmental backgrounds, painterly digital illustration, subtle watercolor and paper textures, organic imperfect edges, natural human proportions, understated facial features, restrained emotional expressions, muted desaturated cinematic color palette, atmospheric perspective, soft cinematic lighting, meaningful negative space, emotionally expressive environmental storytelling, introspective philosophical atmosphere, subtle analog 35mm film grain, matte color grading, timeless everyday environments, quiet visual poetry, vertical 9:16 cinematic composition, high-quality artistic illustration, no text, no logo, no watermark.",
+  "master_negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+  "narration": {
+    "clean": "Somewhere in your past is a moment that deserved a ceremony — and got none, because nobody knew it was an ending. There was a last time you called a friend, and neither of you knew it was the last call. A last walk down a hallway you had walked a thousand times. A last ordinary evening, ordinary only because you did not know what it was. Endings almost never announce themselves. The door closes quietly, and locks from the other side. You only see the threshold in reverse: meaning is not experienced, it is installed later, by memory. Which means this moment, right now, might be a last time. You cannot know which one. So hold it a little longer. Look at it twice. Some doors you only get to walk through once.",
+    "expressive": "Somewhere in your past is a moment that deserved a ceremony... [beat] and got none — [soft] because nobody knew it was an ending. [pause] There was a last time you called a friend... and neither of you knew it was the last call. [pause] A last walk down a hallway you had walked a thousand times. [beat] A last ordinary evening — ordinary only because you did not know what it was. [pause] Endings almost never announce themselves. [beat] The door closes quietly... and locks from the other side. [pause] You only see the threshold in reverse: [emphasis] meaning is not experienced — it is installed later, by memory. [pause] Which means this moment — right now — might be a last time. [beat] You cannot know which one. [pause] So hold it a little longer. [soft] Look at it twice. [pause] Some doors you only get to walk through once. [let the final word fade into the held frame]"
+  },
+  "voice_settings": {
+    "provider": "elevenlabs",
+    "voice_profile": "low, warm, intimate second-person narrator; close-mic; restrained emotion that never tips into sentimentality",
+    "language": "en",
+    "speaking_rate": 0.9,
+    "target_words_per_minute": 150,
+    "pitch_shift_semitones": -1,
+    "stability": 0.6,
+    "style": 0.35,
+    "pause_between_sentences_ms": 350,
+    "pause_between_scenes_ms": 450,
+    "narration_level_db": -3,
+    "ducking": "music sidechained -6 dB under narration",
+    "output_format": "wav_48khz_mono",
+    "output_file": "assets/CNP_T05_001/audio/narration.wav"
+  },
+  "character_bible": [
+    {
+      "id": "CHAR_001",
+      "description": "A small child seen only from behind, walking away from a playground; never faces camera; navy coat, muted red scarf, scuffed shoes.",
+      "reference_prompt": "Small child from behind, navy coat (#43576B), muted red scarf (#AF4230), walking away, natural proportions, understated, CNP_V1 style.",
+      "palette": [
+        "#43576B",
+        "#AF4230",
+        "#D1C0A3"
+      ]
+    },
+    {
+      "id": "CHAR_002",
+      "description": "A person in their late teens sitting sideways on a kitchen chair, corded phone pressed to ear, oversized rust sweater, unaware this is the last call.",
+      "reference_prompt": "Teenager in oversized rust sweater (#B4775B) on a corded phone, warm lamplight, seated sideways, restrained expression, CNP_V1 style.",
+      "palette": [
+        "#B4775B",
+        "#D1C0A3",
+        "#344D40"
+      ]
+    },
+    {
+      "id": "CHAR_003",
+      "description": "A student with a worn shoulder bag walking away down an empty school hallway; seen only from behind; muted blazer.",
+      "reference_prompt": "Student from behind, muted blazer (#43576B), worn shoulder bag, walking away in long hallway light, natural proportions, CNP_V1 style.",
+      "palette": [
+        "#43576B",
+        "#78949E",
+        "#292827"
+      ]
+    },
+    {
+      "id": "CHAR_004",
+      "description": "A parent and small child silhouetted from behind on a sofa, lit only by television glow; utterly ordinary evening intimacy.",
+      "reference_prompt": "Parent and small child from behind on a sofa, silhouetted by pale TV glow (#78949E) and one warm lamp (#C69A60), still and quiet, CNP_V1 style.",
+      "palette": [
+        "#172831",
+        "#C69A60",
+        "#626C46"
+      ]
+    },
+    {
+      "id": "CHAR_005",
+      "description": "A lone figure in a dark coat on a rural platform at dusk, coat hem lifted by the wind of a departing train; seen from behind.",
+      "reference_prompt": "Lone figure from behind, dark coat (#172831), standing on a dusk platform as a train departs, wind in coat hem, CNP_V1 style.",
+      "palette": [
+        "#172831",
+        "#78949E",
+        "#B4775B"
+      ]
+    },
+    {
+      "id": "CHAR_006",
+      "description": "Two figures side by side on a park bench at golden hour, not touching, seen from behind; a relationship held in one ordinary moment.",
+      "reference_prompt": "Two figures from behind on a weathered bench, golden hour light (#C69A60), sitting close but not touching, perfectly still, CNP_V1 style.",
+      "palette": [
+        "#C69A60",
+        "#344D40",
+        "#D1C0A3"
+      ]
+    }
+  ],
+  "object_bible": [
+    {
+      "id": "OBJ_001",
+      "description": "A playground swing with a worn wooden seat on metal chains, still swaying though empty; the film's central visual metaphor.",
+      "reference_prompt": "Empty playground swing, worn wooden seat, metal chains, chipped red frame paint (#AF4230), mid-sway, CNP_V1 style.",
+      "palette": [
+        "#AF4230",
+        "#78949E",
+        "#D1C0A3"
+      ]
+    },
+    {
+      "id": "OBJ_002",
+      "description": "A cream wall-mounted corded telephone with a long curling cord; an artifact of unremarkable conversations that turned out to be final.",
+      "reference_prompt": "Cream wall-mounted corded telephone (#D1C0A3), long curling cord, warm lamplight, hand-painted texture, CNP_V1 style.",
+      "palette": [
+        "#D1C0A3",
+        "#B4775B"
+      ]
+    },
+    {
+      "id": "OBJ_003",
+      "description": "A tall wooden interior door with a brass knob, slightly ajar, warm light leaking through the gap; the title image of the piece.",
+      "reference_prompt": "Tall wooden door slightly ajar, brass knob, thin blade of warm light (#C69A60) through the gap against teal shadow (#172831), CNP_V1 style.",
+      "palette": [
+        "#B4775B",
+        "#C69A60",
+        "#292827"
+      ]
+    },
+    {
+      "id": "OBJ_004",
+      "description": "A cloth-bound photo album open on a wooden table, faded prints held by white corner mounts; memory as a retroactive editor.",
+      "reference_prompt": "Open cloth-bound photo album, deep green cover (#344D40), faded prints in corner mounts, warm lamplight pooling on pages, CNP_V1 style.",
+      "palette": [
+        "#344D40",
+        "#D1C0A3",
+        "#AF4230"
+      ]
+    },
+    {
+      "id": "OBJ_005",
+      "description": "A weathered wooden park bench facing a path of fallen ginkgo leaves; built for two.",
+      "reference_prompt": "Weathered wooden park bench, fallen ginkgo leaves (#C69A60), golden hour, long shadows, CNP_V1 style.",
+      "palette": [
+        "#626C46",
+        "#B4775B",
+        "#C69A60"
+      ]
+    },
+    {
+      "id": "OBJ_006",
+      "description": "A small local train with warm square windows pulling away from a rural platform; departure as quiet finality.",
+      "reference_prompt": "Local train with warm lit windows (#C69A60) pulling away from a small platform at blue hour, muted steel blue body (#43576B), CNP_V1 style.",
+      "palette": [
+        "#43576B",
+        "#C69A60",
+        "#172831"
+      ]
+    }
+  ],
+  "environment_bible": [
+    {
+      "id": "ENV_001",
+      "description": "A quiet house hallway at dusk; one door ajar spilling warm light; framed photographs barely visible on muted teal walls.",
+      "reference_prompt": "Dim house hallway at dusk, teal walls (#172831, #43576B), one ajar door leaking amber light (#C69A60), framed photos in shadow, CNP_V1 style.",
+      "palette": [
+        "#172831",
+        "#B4775B",
+        "#D1C0A3"
+      ]
+    },
+    {
+      "id": "ENV_002",
+      "description": "A small kitchen in early gray-blue morning light; an empty chair pushed back; tea still steaming; absence as the subject.",
+      "reference_prompt": "Small kitchen in soft morning light (#78949E), empty chair pushed back from table, steaming tea, thin curtains, cream walls (#D1C0A3), CNP_V1 style.",
+      "palette": [
+        "#78949E",
+        "#D1C0A3",
+        "#626C46"
+      ]
+    },
+    {
+      "id": "ENV_003",
+      "description": "The same small kitchen at night, lit by one amber lamp; wall phone by a dark window; kettle on the stove.",
+      "reference_prompt": "Small kitchen at night, one amber lamp (#C69A60), dark blue window (#172831), wall-mounted phone, kettle, CNP_V1 style.",
+      "palette": [
+        "#172831",
+        "#C69A60",
+        "#D1C0A3"
+      ]
+    },
+    {
+      "id": "ENV_004",
+      "description": "An empty school hallway after hours; long low sun through far windows; shoe lockers; pools of amber light on worn floors.",
+      "reference_prompt": "Empty school hallway after hours, low sun pools (#C69A60) on worn floors, shoe lockers in muted blue-gray (#43576B), atmospheric depth, CNP_V1 style.",
+      "palette": [
+        "#78949E",
+        "#D1C0A3",
+        "#43576B"
+      ]
+    },
+    {
+      "id": "ENV_005",
+      "description": "A modest living room lit only by television glow and one standing lamp; bowls on the table; a clock on the wall.",
+      "reference_prompt": "Modest living room at night, pale TV glow (#78949E), one warm standing lamp (#C69A60), deep shadows (#172831), quiet domestic detail, CNP_V1 style.",
+      "palette": [
+        "#172831",
+        "#43576B",
+        "#C69A60"
+      ]
+    },
+    {
+      "id": "ENV_006",
+      "description": "A rural train platform at blue hour; paper lanterns; distant hills dissolving into atmospheric haze.",
+      "reference_prompt": "Rural train platform at blue hour, paper lanterns, distant hills in haze (#78949E), deep teal sky (#172831), CNP_V1 style.",
+      "palette": [
+        "#172831",
+        "#78949E",
+        "#C69A60"
+      ]
+    },
+    {
+      "id": "ENV_007",
+      "description": "A small neighborhood playground at dusk; swings, scattered leaves, no one left; the light going green-blue.",
+      "reference_prompt": "Small empty playground at dusk, swings, scattered leaves (#626C46), deep blue-green light (#172831), muted red frame paint (#AF4230), CNP_V1 style.",
+      "palette": [
+        "#626C46",
+        "#AF4230",
+        "#172831"
+      ]
+    },
+    {
+      "id": "ENV_008",
+      "description": "A park path at golden hour; ginkgo leaves drifting; long soft light and long shadows.",
+      "reference_prompt": "Park path at golden hour, drifting ginkgo leaves (#C69A60), long shadows, warm haze, deep green foliage (#626C46), CNP_V1 style.",
+      "palette": [
+        "#C69A60",
+        "#626C46",
+        "#D1C0A3"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "SCENE_001",
+      "start_seconds": 0.0,
+      "end_seconds": 4.5,
+      "duration_seconds": 4.5,
+      "narration_text": "Somewhere in your past is a moment that deserved a ceremony — and got none,",
+      "emotional_purpose": "Plant the hook — a quiet ache of recognition that something was missed.",
+      "character_ids": [],
+      "object_ids": [
+        "OBJ_003"
+      ],
+      "environment_id": "ENV_001",
+      "image_prompt": "Interior of a quiet house hallway at dusk, nostalgic cinematic 2D illustration, vintage Japanese animated film-inspired. A tall wooden door stands slightly ajar, a thin blade of warm amber light (#C69A60) spilling across muted teal walls (#172831, #43576B). Framed photographs barely visible in the gloom, dust motes drifting in the beam. Hand-painted gouache texture, deep negative space, restrained melancholy, subtle 35mm film grain, matte grading, vertical 9:16 composition, no text, no watermark.",
+      "effective_image_prompt": null,
+      "negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+      "image_filename": "assets/CNP_T05_001/images/scene_01_hallway_door.png",
+      "motion_prompt": "Extremely slow push-in toward the ajar door; dust motes drift through the light beam; the light flickers almost imperceptibly.",
+      "animation_alternative": "Slow 5% zoom-in with subtle parallax on the light beam; animated dust particles added in post.",
+      "caption_text": "some moments deserved a ceremony",
+      "transition": "fade-in from black"
+    },
+    {
+      "scene_id": "SCENE_002",
+      "start_seconds": 4.5,
+      "end_seconds": 9.0,
+      "duration_seconds": 4.5,
+      "narration_text": "because nobody knew it was an ending.",
+      "emotional_purpose": "Deepen the wound: absence framed as an ending nobody witnessed.",
+      "character_ids": [],
+      "object_ids": [],
+      "environment_id": "ENV_002",
+      "image_prompt": "Small kitchen in early morning, nostalgic cinematic 2D illustration. An empty wooden chair pushed back from the table, a cup of tea still steaming, soft gray-blue morning light (#78949E) through thin curtains, muted cream walls (#D1C0A3). Absence as the subject. Hand-painted gouache texture, meaningful negative space, matte grading, film grain, vertical 9:16, no text.",
+      "effective_image_prompt": null,
+      "negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+      "image_filename": "assets/CNP_T05_001/images/scene_02_kitchen_morning.png",
+      "motion_prompt": "Static frame; steam rises from the tea in slow loops; the curtain edge trembles in a faint draft.",
+      "animation_alternative": "Static image with looping steam overlay and a 2% slow drift to the right.",
+      "caption_text": "nobody knew it was an ending",
+      "transition": "slow dissolve"
+    },
+    {
+      "scene_id": "SCENE_003",
+      "start_seconds": 9.0,
+      "end_seconds": 13.5,
+      "duration_seconds": 4.5,
+      "narration_text": "There was a last time you called a friend, and neither of you knew it was the last call.",
+      "emotional_purpose": "Personalize the idea through a specific, universal last call.",
+      "character_ids": [
+        "CHAR_002"
+      ],
+      "object_ids": [
+        "OBJ_002"
+      ],
+      "environment_id": "ENV_003",
+      "image_prompt": "Night kitchen, nostalgic cinematic 2D illustration. A teenager in an oversized rust sweater (#B4775B) sits sideways on a chair, cream corded phone pressed to ear, the long cord curling down, lit by one amber lamp (#C69A60); the window behind is deep blue night (#172831). Hand-painted gouache texture, soft cinematic light, intimate restrained mood, film grain, vertical 9:16, no text.",
+      "effective_image_prompt": null,
+      "negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+      "image_filename": "assets/CNP_T05_001/images/scene_03_last_call.png",
+      "motion_prompt": "Slow lateral drift toward the caller; the phone cord sways gently; the lamplight breathes.",
+      "animation_alternative": "Slow 4% push-in with a subtle looping sway on the cord and a warm light pulse.",
+      "caption_text": "the last call didn't feel last",
+      "transition": "slow dissolve"
+    },
+    {
+      "scene_id": "SCENE_004",
+      "start_seconds": 13.5,
+      "end_seconds": 18.0,
+      "duration_seconds": 4.5,
+      "narration_text": "A last walk down a hallway you had walked a thousand times.",
+      "emotional_purpose": "Show how repetition blinds us to finality.",
+      "character_ids": [
+        "CHAR_003"
+      ],
+      "object_ids": [],
+      "environment_id": "ENV_004",
+      "image_prompt": "Empty school hallway after hours, nostalgic cinematic 2D illustration. A student with a worn shoulder bag walks away from camera toward far windows, long low sun casting amber pools (#C69A60) on worn floors, shoe lockers in muted blue-gray (#43576B). Atmospheric perspective, hand-painted gouache, quiet finality, film grain, vertical 9:16, no text.",
+      "effective_image_prompt": null,
+      "negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+      "image_filename": "assets/CNP_T05_001/images/scene_04_school_hallway.png",
+      "motion_prompt": "The student walks slowly away in slow motion; dust glints in the sun pools; the camera holds perfectly still.",
+      "animation_alternative": "Static image with the figure's position shifted via slow parallax layers; animated dust in light pools.",
+      "caption_text": "you'd walked it a thousand times",
+      "transition": "slow dissolve"
+    },
+    {
+      "scene_id": "SCENE_005",
+      "start_seconds": 18.0,
+      "end_seconds": 22.5,
+      "duration_seconds": 4.5,
+      "narration_text": "A last ordinary evening, ordinary only because you did not know what it was.",
+      "emotional_purpose": "Make the ordinary sacred; tenderness for unremarkable evenings.",
+      "character_ids": [
+        "CHAR_004"
+      ],
+      "object_ids": [],
+      "environment_id": "ENV_005",
+      "image_prompt": "Modest living room at night, nostalgic cinematic 2D illustration. A parent and small child seen from behind on a sofa, lit only by pale television glow (#78949E) and one standing lamp (#C69A60); bowls on the table, a clock on the wall, deep shadows (#172831). Hand-painted gouache texture, tender ordinary intimacy, negative space, film grain, vertical 9:16, no text.",
+      "effective_image_prompt": null,
+      "negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+      "image_filename": "assets/CNP_T05_001/images/scene_05_living_room.png",
+      "motion_prompt": "Static frame; the television glow flickers softly across the two still figures; the lamp hums with warm light.",
+      "animation_alternative": "Static image with a subtle animated TV-light flicker layer and faint lamp glow pulsing.",
+      "caption_text": "ordinary, because you didn't know",
+      "transition": "slow dissolve"
+    },
+    {
+      "scene_id": "SCENE_006",
+      "start_seconds": 22.5,
+      "end_seconds": 27.0,
+      "duration_seconds": 4.5,
+      "narration_text": "Endings almost never announce themselves.",
+      "emotional_purpose": "State the thesis plainly — endings are silent.",
+      "character_ids": [
+        "CHAR_005"
+      ],
+      "object_ids": [
+        "OBJ_006"
+      ],
+      "environment_id": "ENV_006",
+      "image_prompt": "Rural train platform at blue hour, nostalgic cinematic 2D illustration. A local train with warm square windows (#C69A60) pulls away; a lone figure in a dark coat (#172831) stands watching, coat hem lifted by the wind; paper lanterns, distant hills in atmospheric haze (#78949E). Hand-painted gouache, restrained ache, film grain, vertical 9:16, no text.",
+      "effective_image_prompt": null,
+      "negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+      "image_filename": "assets/CNP_T05_001/images/scene_06_platform.png",
+      "motion_prompt": "The train pulls away in slow motion, windows strobing gently; a lantern sways; the figure remains motionless.",
+      "animation_alternative": "Layered parallax: train layer slides right at low speed, figure and platform locked, lantern sway loop.",
+      "caption_text": "endings never announce themselves",
+      "transition": "slow dissolve"
+    },
+    {
+      "scene_id": "SCENE_007",
+      "start_seconds": 27.0,
+      "end_seconds": 31.5,
+      "duration_seconds": 4.5,
+      "narration_text": "The door closes quietly, and locks from the other side.",
+      "emotional_purpose": "Deliver the title image; the door as irreversible threshold.",
+      "character_ids": [],
+      "object_ids": [
+        "OBJ_003"
+      ],
+      "environment_id": "ENV_001",
+      "image_prompt": "Close view of a tall wooden interior door slowly closing, nostalgic cinematic 2D illustration. The gap of warm light (#C69A60) narrows to a single vertical line against deep teal shadow (#172831); the brass knob catches a last glint. Hand-painted gouache, extreme stillness, symbolic finality, matte grading, film grain, vertical 9:16, no text.",
+      "effective_image_prompt": null,
+      "negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+      "image_filename": "assets/CNP_T05_001/images/scene_07_door_closing.png",
+      "motion_prompt": "The door closes in extreme slow motion; the light gap narrows to a single line; nothing else moves.",
+      "animation_alternative": "Two-frame morph from door-ajar to door-closed with an animated narrowing light gradient.",
+      "caption_text": "the door locks from the other side",
+      "transition": "slow dissolve"
+    },
+    {
+      "scene_id": "SCENE_008",
+      "start_seconds": 31.5,
+      "end_seconds": 36.0,
+      "duration_seconds": 4.5,
+      "narration_text": "You only see the threshold in reverse: meaning is not experienced, it is installed later, by memory.",
+      "emotional_purpose": "Turn grief into philosophy: meaning arrives late.",
+      "character_ids": [],
+      "object_ids": [
+        "OBJ_004"
+      ],
+      "environment_id": "ENV_005",
+      "image_prompt": "Top-down close-up of a cloth-bound photo album open on a wooden table, nostalgic cinematic 2D illustration. Faded prints in white corner mounts: a birthday, a beach, a hallway. Warm lamplight (#C69A60) pooling on the pages, deep green cloth cover (#344D40), the shadow of a hand at the edge of frame. Hand-painted gouache texture, retroactive-memory mood, film grain, vertical 9:16, no text.",
+      "effective_image_prompt": null,
+      "negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+      "image_filename": "assets/CNP_T05_001/images/scene_08_photo_album.png",
+      "motion_prompt": "Slow pan across the open album; a page corner lifts and settles in a faint breeze.",
+      "animation_alternative": "Slow horizontal pan across the still image with a subtle page-corner warp loop.",
+      "caption_text": "meaning is installed in reverse",
+      "transition": "slow dissolve"
+    },
+    {
+      "scene_id": "SCENE_009",
+      "start_seconds": 36.0,
+      "end_seconds": 40.5,
+      "duration_seconds": 4.5,
+      "narration_text": "Which means this moment, right now, might be a last time.",
+      "emotional_purpose": "Pivot from past to present; implicate the viewer's now.",
+      "character_ids": [],
+      "object_ids": [],
+      "environment_id": "ENV_002",
+      "image_prompt": "Present-moment still life, nostalgic cinematic 2D illustration. Two hands wrapped around a warm mug on a windowsill, morning light (#D1C0A3), steam rising, city rooftops soft in atmospheric haze (#78949E) beyond the glass. A quiet ordinary instant held with reverence. Hand-painted gouache texture, negative space, film grain, vertical 9:16, no text.",
+      "effective_image_prompt": null,
+      "negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+      "image_filename": "assets/CNP_T05_001/images/scene_09_this_moment.png",
+      "motion_prompt": "Static frame; steam curls upward in slow motion; the light on the windowsill shifts subtly warmer.",
+      "animation_alternative": "Static image with looping steam overlay and a slow warm color-grade drift.",
+      "caption_text": "this moment might be a last time",
+      "transition": "slow dissolve"
+    },
+    {
+      "scene_id": "SCENE_010",
+      "start_seconds": 40.5,
+      "end_seconds": 45.0,
+      "duration_seconds": 4.5,
+      "narration_text": "You cannot know which one.",
+      "emotional_purpose": "Land the central visual metaphor; the swing still moving after the child has gone.",
+      "character_ids": [
+        "CHAR_001"
+      ],
+      "object_ids": [
+        "OBJ_001"
+      ],
+      "environment_id": "ENV_007",
+      "image_prompt": "Neighborhood playground at dusk, nostalgic cinematic 2D illustration. A single swing with a worn wooden seat still swaying on its chains; a small child in a navy coat (#43576B) and muted red scarf (#AF4230) already walking away, half out of frame. Scattered leaves (#626C46), deep blue-green dusk (#172831). Hand-painted gouache, the aching centerpiece of the film, film grain, vertical 9:16, no text.",
+      "effective_image_prompt": null,
+      "negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+      "image_filename": "assets/CNP_T05_001/images/scene_10_swing.png",
+      "motion_prompt": "The empty swing sways in slow motion, its arcs slowly decaying; the child walks out of frame; leaves drift past.",
+      "animation_alternative": "Pendulum loop on the swing layer with decaying amplitude; child layer slides out of frame; drifting leaf particles.",
+      "caption_text": "you cannot know which one",
+      "transition": "slow dissolve"
+    },
+    {
+      "scene_id": "SCENE_011",
+      "start_seconds": 45.0,
+      "end_seconds": 49.5,
+      "duration_seconds": 4.5,
+      "narration_text": "So hold it a little longer. Look at it twice.",
+      "emotional_purpose": "Offer gentle instruction — not despair, but attention.",
+      "character_ids": [
+        "CHAR_006"
+      ],
+      "object_ids": [
+        "OBJ_005"
+      ],
+      "environment_id": "ENV_008",
+      "image_prompt": "Park path at golden hour, nostalgic cinematic 2D illustration. Two figures sit side by side on a weathered bench, seen from behind, not touching; ginkgo leaves drifting (#C69A60, #626C46); long soft light, long shadows. Hand-painted gouache, the tender held breath of a moment, film grain, vertical 9:16, no text.",
+      "effective_image_prompt": null,
+      "negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+      "image_filename": "assets/CNP_T05_001/images/scene_11_bench.png",
+      "motion_prompt": "Static wide frame; ginkgo leaves fall in slow motion; the two figures remain perfectly still.",
+      "animation_alternative": "Static image with slow falling-leaf particle overlay and a faint warm light shimmer.",
+      "caption_text": "hold it a little longer",
+      "transition": "slow dissolve"
+    },
+    {
+      "scene_id": "SCENE_012",
+      "start_seconds": 49.5,
+      "end_seconds": 54.0,
+      "duration_seconds": 4.5,
+      "narration_text": "Some doors you only get to walk through once.",
+      "emotional_purpose": "Resolve into a held, desaturating image that lingers after the cut.",
+      "character_ids": [],
+      "object_ids": [
+        "OBJ_003"
+      ],
+      "environment_id": "ENV_001",
+      "image_prompt": "A tall wooden door fully closed in a dim hallway, nostalgic cinematic 2D illustration. Only a thin line of warm light (#C69A60) beneath the door against deep teal darkness (#172831). Centered, perfectly still composition designed as a held frame that will slowly desaturate to gray in post. Hand-painted gouache, profound quiet, film grain, vertical 9:16, no text.",
+      "effective_image_prompt": null,
+      "negative_prompt": "Photorealistic photography, glossy 3D render, plastic skin, exaggerated anime eyes, chibi proportions, neon colors, excessive saturation, excessive sharpness, thick black outlines, superhero comic art, hyperrealistic facial details, artificial HDR, glossy surfaces, excessive background clutter, deformed hands, extra fingers, distorted anatomy, duplicated characters, unnatural facial expressions, inconsistent character design, inconsistent clothing, random text, subtitles, watermark, logo, signatures, borders.",
+      "image_filename": "assets/CNP_T05_001/images/scene_12_closed_door.png",
+      "motion_prompt": "Completely static held frame; over the full duration the color slowly desaturates to near-grayscale; no camera movement.",
+      "animation_alternative": "Locked frame with a post-production saturation ramp from 100% to 15% across 4.5 seconds.",
+      "caption_text": "some doors you walk through once",
+      "transition": "hold, then fade to black"
+    }
+  ],
+  "captions": [
+    {
+      "caption_id": "cap_01",
+      "start_seconds": 0.0,
+      "end_seconds": 4.5,
+      "text": "some moments deserved a ceremony",
+      "color": "#D1C0A3",
+      "font_size": 42,
+      "position": "bottom-center",
+      "rotation": 0.0,
+      "animation": "fade-in-out"
+    },
+    {
+      "caption_id": "cap_02",
+      "start_seconds": 4.5,
+      "end_seconds": 9.0,
+      "text": "nobody knew it was an ending",
+      "color": "#D1C0A3",
+      "font_size": 42,
+      "position": "bottom-center",
+      "rotation": 0.0,
+      "animation": "fade-in-out"
+    },
+    {
+      "caption_id": "cap_03",
+      "start_seconds": 9.0,
+      "end_seconds": 13.5,
+      "text": "the last call didn't feel last",
+      "color": "#D1C0A3",
+      "font_size": 40,
+      "position": "bottom-center",
+      "rotation": 0.0,
+      "animation": "fade-in-out"
+    },
+    {
+      "caption_id": "cap_04",
+      "start_seconds": 13.5,
+      "end_seconds": 18.0,
+      "text": "you'd walked it a thousand times",
+      "color": "#D1C0A3",
+      "font_size": 40,
+      "position": "bottom-center",
+      "rotation": 0.0,
+      "animation": "fade-in-out"
+    },
+    {
+      "caption_id": "cap_05",
+      "start_seconds": 18.0,
+      "end_seconds": 22.5,
+      "text": "ordinary, because you didn't know",
+      "color": "#D1C0A3",
+      "font_size": 40,
+      "position": "bottom-center",
+      "rotation": 0.0,
+      "animation": "fade-in-out"
+    },
+    {
+      "caption_id": "cap_06",
+      "start_seconds": 22.5,
+      "end_seconds": 27.0,
+      "text": "endings never announce themselves",
+      "color": "#D1C0A3",
+      "font_size": 40,
+      "position": "bottom-center",
+      "rotation": 0.0,
+      "animation": "fade-in-out"
+    },
+    {
+      "caption_id": "cap_07",
+      "start_seconds": 27.0,
+      "end_seconds": 31.5,
+      "text": "the door locks from the other side",
+      "color": "#D1C0A3",
+      "font_size": 40,
+      "position": "center",
+      "rotation": 0.0,
+      "animation": "fade-in-out"
+    },
+    {
+      "caption_id": "cap_08",
+      "start_seconds": 31.5,
+      "end_seconds": 36.0,
+      "text": "meaning is installed in reverse",
+      "color": "#D1C0A3",
+      "font_size": 40,
+      "position": "bottom-center",
+      "rotation": 0.0,
+      "animation": "fade-in-out"
+    },
+    {
+      "caption_id": "cap_09",
+      "start_seconds": 36.0,
+      "end_seconds": 40.5,
+      "text": "this moment might be a last time",
+      "color": "#D1C0A3",
+      "font_size": 40,
+      "position": "bottom-center",
+      "rotation": 0.0,
+      "animation": "fade-in-out"
+    },
+    {
+      "caption_id": "cap_10",
+      "start_seconds": 40.5,
+      "end_seconds": 45.0,
+      "text": "you cannot know which one",
+      "color": "#D1C0A3",
+      "font_size": 42,
+      "position": "center",
+      "rotation": 0.0,
+      "animation": "fade-in-out"
+    },
+    {
+      "caption_id": "cap_11",
+      "start_seconds": 45.0,
+      "end_seconds": 49.5,
+      "text": "hold it a little longer",
+      "color": "#D1C0A3",
+      "font_size": 42,
+      "position": "bottom-center",
+      "rotation": 0.0,
+      "animation": "fade-in-out"
+    },
+    {
+      "caption_id": "cap_12",
+      "start_seconds": 49.5,
+      "end_seconds": 54.0,
+      "text": "some doors you walk through once",
+      "color": "#78949E",
+      "font_size": 44,
+      "position": "center",
+      "rotation": 0.0,
+      "animation": "slow-fade"
+    }
+  ],
+  "music_direction": {
+    "style": "minimal ambient score — felt piano, solo cello, tape hiss, soft granular pads",
+    "reference_mood": "late-night animated-film stillness meets modern ambient",
+    "bpm": 58,
+    "key": "A minor",
+    "structure": [
+      {
+        "range": "0-18s",
+        "description": "sparse felt piano motif, one note per bar, tape hiss bed"
+      },
+      {
+        "range": "18-36s",
+        "description": "solo cello enters, pads swell gently under the thesis lines"
+      },
+      {
+        "range": "36-50s",
+        "description": "motif returns warmer and slightly fuller as the film pivots to the present"
+      },
+      {
+        "range": "50-54s",
+        "description": "everything thins to a single sustained piano note under the desaturating frame; no resolution"
+      }
+    ],
+    "ducking": "-6 dB sidechain under narration",
+    "ending": "final note rings out over black",
+    "output_file": "assets/CNP_T05_001/audio/music_bed.wav"
+  },
+  "sound_effects": [
+    {
+      "sfx_id": "sfx_01",
+      "start_seconds": 0,
+      "description": "Soft room tone with faint airy dust texture",
+      "filename": "assets/CNP_T05_001/sfx/room_tone.wav",
+      "volume_db": -24
+    },
+    {
+      "sfx_id": "sfx_02",
+      "start_seconds": 4.5,
+      "description": "Distant kettle tick and morning house quiet",
+      "filename": "assets/CNP_T05_001/sfx/kitchen_morning.wav",
+      "volume_db": -26
+    },
+    {
+      "sfx_id": "sfx_03",
+      "start_seconds": 9,
+      "description": "Faint phone-line hum and a soft cord tap",
+      "filename": "assets/CNP_T05_001/sfx/phone_hum.wav",
+      "volume_db": -26
+    },
+    {
+      "sfx_id": "sfx_04",
+      "start_seconds": 13.5,
+      "description": "Soft footsteps echoing in an empty hallway",
+      "filename": "assets/CNP_T05_001/sfx/hallway_steps.wav",
+      "volume_db": -22
+    },
+    {
+      "sfx_id": "sfx_05",
+      "start_seconds": 18,
+      "description": "Muffled television murmur through a wall",
+      "filename": "assets/CNP_T05_001/sfx/tv_murmur.wav",
+      "volume_db": -27
+    },
+    {
+      "sfx_id": "sfx_06",
+      "start_seconds": 22.5,
+      "description": "Distant train departure, rail hum fading",
+      "filename": "assets/CNP_T05_001/sfx/train_depart.wav",
+      "volume_db": -20
+    },
+    {
+      "sfx_id": "sfx_07",
+      "start_seconds": 27,
+      "description": "A door latch clicking softly shut",
+      "filename": "assets/CNP_T05_001/sfx/door_click.wav",
+      "volume_db": -16
+    },
+    {
+      "sfx_id": "sfx_08",
+      "start_seconds": 31.5,
+      "description": "Slow paper page turn",
+      "filename": "assets/CNP_T05_001/sfx/page_turn.wav",
+      "volume_db": -22
+    },
+    {
+      "sfx_id": "sfx_09",
+      "start_seconds": 36,
+      "description": "A ceramic cup set gently on wood",
+      "filename": "assets/CNP_T05_001/sfx/cup_set.wav",
+      "volume_db": -26
+    },
+    {
+      "sfx_id": "sfx_10",
+      "start_seconds": 40.5,
+      "description": "Swing chains creaking softly, wind in leaves",
+      "filename": "assets/CNP_T05_001/sfx/swing_chains.wav",
+      "volume_db": -20
+    },
+    {
+      "sfx_id": "sfx_11",
+      "start_seconds": 45,
+      "description": "Leaves rustling, distant birdsong",
+      "filename": "assets/CNP_T05_001/sfx/leaves_birds.wav",
+      "volume_db": -24
+    },
+    {
+      "sfx_id": "sfx_12",
+      "start_seconds": 49.5,
+      "description": "Near silence; a single low room tone that fades with the desaturation",
+      "filename": "assets/CNP_T05_001/sfx/final_tone.wav",
+      "volume_db": -28
+    }
+  ],
+  "thumbnail": {
+    "primary": {
+      "concept": "Vertical 9:16 thumbnail, nostalgic cinematic 2D illustration, CNP_V1 style: an empty playground swing still mid-sway at dusk, a small child in a navy coat and muted red scarf walking away small in the far background, deep teal shadows (#172831) with one warm amber light (#C69A60). Hand-painted gouache, film grain, large negative space in the upper third for title text, no text in image.",
+      "text": "you won't know it's the last time",
+      "text_colors": [
+        "#D1C0A3"
+      ]
+    },
+    "alternatives": [
+      {
+        "concept": "A dim house hallway at dusk, one door left ajar spilling warm amber light, framed photographs in shadow, large negative space in the upper third.",
+        "text": "The Doors That Lock From the Other Side"
+      }
+    ],
+    "generate_art_without_text": true,
+    "central_crop_safe": true
+  },
+  "publishing_metadata": {
+    "facebook": "Somewhere in your past is a moment that deserved a ceremony — and got none, because nobody knew it was an ending. A short illustrated film about the last times we never notice, and why meaning is only ever installed in reverse.",
+    "facebook_short": "Somewhere in your past is a moment that deserved a ceremony.",
+    "instagram": "Somewhere in your past is a moment that deserved a ceremony — and got none, because nobody knew it was an ending. A short illustrated film about the last times we never notice, and why meaning is only ever installed in reverse. What's a 'last time' you didn't know was the last one?",
+    "youtube_title": "The Doors That Lock From the Other Side",
+    "youtube_description": "Somewhere in your past is a moment that deserved a ceremony — and got none, because nobody knew it was an ending. A short illustrated film about the last times we never notice, and why meaning is only ever installed in reverse.\n\nSend this to someone you would call right now.",
+    "pinned_comment": "What's a 'last time' you didn't know was the last one?"
+  },
+  "hashtags": {
+    "youtube": [
+      "#philosophy",
+      "#nostalgia",
+      "#shorts",
+      "#meaning",
+      "#cinematic"
+    ],
+    "tiktok": [
+      "#philosophytok",
+      "#nostalgia",
+      "#lasttime",
+      "#deepthoughts",
+      "#cinematic"
+    ],
+    "instagram": [
+      "#philosophy",
+      "#nostalgia",
+      "#reels",
+      "#visualpoetry",
+      "#meaningoflife"
+    ],
+    "facebook": [
+      "#philosophy",
+      "#nostalgia",
+      "#meaning",
+      "#lasttime",
+      "#visualpoetry"
+    ]
+  },
+  "quality_assessment": {
+    "creative_potential_score": 9,
+    "originality_check": "Generalizes beyond the overused 'last time you played outside' trope into the philosophy of unmarked thresholds and retroactive meaning; the wound is structural, not nostalgic.",
+    "engagement_prediction": "Extremely high comment velocity from viewers posting their own unrecognized last times; strong save-and-replay behavior; shares with captions like 'this rewired my brain.'",
+    "hook_strength": "9/10 — the opening line and the ajar-door image land ache and curiosity simultaneously.",
+    "retention_risks": [
+      "Slow pacing may lose first-3-second viewers — mitigated by the hook line over the moving light beam.",
+      "Scene 8 is the most abstract — its caption is kept short and centered to anchor the idea."
+    ],
+    "style_consistency": "All 12 scenes locked to CNP_V1 master prompt, negative prompt, and palette; characters and environments defined in bibles for cross-scene coherence.",
+    "accessibility": "Full timed captions provided; caption color #D1C0A3 contrast-checked against the muted dark backgrounds.",
+    "estimated_completion_rate": "High — 54s runtime with an open-loop structure that only resolves in the final held frame."
+  },
+  "assumptions": [
+    "Narration is recorded at roughly 150 words per minute with the specified pauses; the 135-word script fits the 54-second timeline exactly as scene timings.",
+    "Each scene is generated as a still image from image_prompt combined with the CNP_V1 master_style_prompt, then animated via motion_prompt (image-to-video) or the listed animation_alternative.",
+    "The final desaturation in scene 12 is executed in post-production, not baked into the generated image.",
+    "No text is baked into any generated image; all text is added as captions in post.",
+    "Palette adherence is enforced through the master style prompt and per-scene hex references.",
+    "All asset and output paths are relative to the project root and contain no spaces or absolute segments.",
+    "Music and sound effects are original or licensed for all target platforms.",
+    "Schema migration 2026-12-13: thumbnail, publishing_metadata, output and asset_status rewritten to the current schema; text placement 'upper third, soft cream (#D1C0A3), hand-lettered serif, added in post'; composition notes: Swing centered in lower third; child small and distant; high emotional legibility at small feed sizes. Original kept in output/backups/cnp_t05_001_production_manifest.original_20261213.json."
+  ],
+  "asset_status": {
+    "references": "pending",
+    "images": "pending",
+    "narration": "pending",
+    "music": "pending",
+    "sound_effects": "pending",
+    "animations": "pending",
+    "thumbnails": "pending",
+    "final_video": "pending"
+  },
+  "output": {
+    "workspace": "output/CNP_T05_001",
+    "final_video": "output/CNP_T05_001/output/final_video.mp4",
+    "qa_report": "output/CNP_T05_001/qa_report.json",
+    "cost_report": "output/CNP_T05_001/cost_report.json"
+  }
+}

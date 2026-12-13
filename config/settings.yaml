@@ -1,0 +1,79 @@
+production:
+  mode: economy
+  width: 1080
+  height: 1920
+  fps: 30
+  visual_style: CNP_V1
+storage:
+  model_volume: video-model-cache
+  production_volume: video-production-data
+providers:
+  image: flux
+  tts: kokoro
+  animation: ffmpeg
+  alignment: whisper
+  renderer: ffmpeg
+image_generation:
+  model: black-forest-labs/FLUX.1-schnell
+  gpu: A100-80GB
+  inference_steps: 4
+  width: 864
+  height: 1536
+  max_containers: 1
+  provider: flux
+  reference_conditioning:
+    enabled: false  # Global override for custom/economy; balanced/premium select it in providers.yaml.
+    provider: flux_kontext
+    minimum_similarity: 0.20
+video_generation:
+  enabled: true
+  provider: wan
+  model: Wan-AI/Wan2.1-I2V-14B-480P-Diffusers
+  selected_scenes: [SCENE_001, SCENE_007, SCENE_009, SCENE_012]
+  #selected_scenes: []
+  gpu: A100-80GB
+  max_containers: 1
+motion:
+  layered:
+    enabled: false
+    depth_model: depth-anything/Depth-Anything-V2-Small-hf
+    selected_scenes: []
+execution:
+  max_retries: 2
+  resume_on_failure: true
+  cache_enabled: true
+  allow_paid_external_apis: true
+  external_poll_seconds: 10
+elevenlabs:
+  enabled: true
+  voice_id: "N2lVS1w4EtoT3dr4eOWO"
+  model_id: eleven_multilingual_v2
+budget:
+  max_estimated_cost_usd: 5
+  stop_on_budget_exceeded: true
+  billable_execution_authorized: true
+quality:
+  validate_images: true
+  validate_audio: true
+  validate_video: true
+  validate_caption_timing: true
+  vision:
+    enabled: true
+    provider: qwen_clip
+    regenerate_failed_scenes: true
+    max_regenerations: 3
+    prohibited_objects: [whirlpool, watermark, logo, generated text]
+alignment:
+  whisper_model: small
+  minimum_transcript_similarity: 0.72
+external_providers:
+  gemini: {enabled: false, model: gemini-2.5-flash-image}
+  kling: {enabled: false, model: kling-v1-6, selected_scenes: []}
+  seedance: {enabled: false, model: "", selected_scenes: []}
+renderer:
+  provider: ffmpeg
+  remotion_enabled: false
+automation:
+  watch_poll_seconds: 10
+publishing:
+  automatic_upload: false
