@@ -1,6 +1,6 @@
 ---
 format: brief            # optional; a file without '## Scene' headings is treated as a brief
-project_id: CNP_T06_001  # required: capitals, digits, underscores
+project_id: CNP_T06_001  # optional: otherwise taken from the file name or title
 mode: balanced           # economy | balanced | premium | custom (CLI --mode overrides)
 duration: 55             # seconds; the LLM aims for this (default 45-60)
 category: C13 Nature-Based Philosophical Metaphors
