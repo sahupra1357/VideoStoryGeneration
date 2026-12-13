@@ -1,6 +1,7 @@
 """Markdown authoring input for production manifests.
 
-Two formats are accepted, both with a YAML front-matter block:
+Two formats are accepted. An optional YAML front-matter block (``--- ... ---``) holds
+settings; ``project_id`` is derived from the file name or title when it is not set there.
 
 * ``brief`` (Format A): a free-text idea. A creative LLM expands it into a full manifest
   (see ``CreativeStudio.generate_manifest_from_brief``).
@@ -23,7 +24,7 @@ from typing import Any
 import yaml
 from pydantic import ValidationError
 
-from .manifest_validator import ProductionManifest
+from .manifest_validator import ID_RE, ProductionManifest
 
 FRONT_MATTER_RE = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.DOTALL)
 HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$")
@@ -38,6 +39,10 @@ SOUND_EFFECT_RE = re.compile(
 
 DEFAULT_CAPTION_COLOR = "#D1C0A3"
 DEFAULT_ANIMATION_ALTERNATIVE = "Slow zoom 1.00 to 1.05."
+GENERIC_FILE_NAMES = {
+    "brief", "idea", "ideas", "story", "script", "input", "untitled", "new", "draft", "notes",
+    "readme", "video", "test", "temp", "tmp", "my_idea", "my_story", "my_video",
+}
 ASSET_STAGES = ("references", "images", "narration", "music", "sound_effects",
                 "animations", "thumbnails", "final_video")
 
@@ -70,14 +75,52 @@ class MarkdownInput:
 
     @property
     def project_id(self) -> str:
-        value = str(self.meta.get("project_id") or "").strip()
-        if not value:
-            raise MarkdownInputError(f"{self.path}: front matter must set project_id")
-        return value
+        return self.resolve_project_id()[0]
+
+    def resolve_project_id(self) -> tuple[str, str]:
+        """Return (project_id, where it came from).
+
+        Order: ``project_id`` in the front matter (used as written), then the file name, then
+        the ``# Title`` heading, then the first words of the text. Generic file names such as
+        ``brief.md`` or ``idea.md`` are skipped so they do not all map to the same project.
+        """
+        explicit = str(self.meta.get("project_id") or "").strip()
+        if explicit:
+            if not ID_RE.fullmatch(explicit):
+                raise MarkdownInputError(
+                    f"{self.path}: project_id {explicit!r} must start with a capital letter and use "
+                    "only capitals, digits and underscores (3-64 characters)")
+            return explicit, "front matter"
+        stem = self.path.stem
+        candidates = []
+        if _key(stem) not in GENERIC_FILE_NAMES:
+            candidates.append((stem, "file name"))
+        title = str(self.meta.get("video_title") or self.meta.get("title") or self.title or "")
+        candidates.append((title, "title"))
+        candidates.append((" ".join(re.findall(r"[A-Za-z0-9]+", self.body)[:6]), "text"))
+        for value, origin in candidates:
+            derived = derive_project_id(value)
+            if derived:
+                return derived, origin
+        raise MarkdownInputError(
+            f"{self.path}: could not derive a project_id; add 'project_id: MY_VIDEO_001' "
+            "in a --- block at the top")
 
     def section(self, *names: str) -> Section | None:
         wanted = {_key(name) for name in names}
         return next((s for s in self.sections if _key(s.title) in wanted), None)
+
+
+def derive_project_id(value: str) -> str:
+    """Turn free text into a valid project ID, or return '' if it has no usable characters."""
+    words = re.findall(r"[A-Za-z0-9]+", value)
+    if not words:
+        return ""
+    derived = "_".join(words).upper()
+    if not derived[0].isalpha():
+        derived = f"VID_{derived}"
+    derived = derived[:64].rstrip("_")
+    return derived if ID_RE.fullmatch(derived) else ""
 
 
 def _key(value: str) -> str:
@@ -87,16 +130,18 @@ def _key(value: str) -> str:
 def load_markdown_input(path: Path) -> MarkdownInput:
     raw = path.read_text(encoding="utf-8")
     match = FRONT_MATTER_RE.match(raw)
-    if not match:
-        raise MarkdownInputError(f"{path}: missing YAML front matter (--- ... ---) at the top")
-    try:
-        meta = yaml.safe_load(match.group(1)) or {}
-    except yaml.YAMLError as exc:
-        raise MarkdownInputError(f"{path}: invalid front matter: {exc}") from None
-    if not isinstance(meta, dict):
-        raise MarkdownInputError(f"{path}: front matter must be a key: value mapping")
+    meta: Any = {}
+    if match:  # the settings block is optional
+        try:
+            meta = yaml.safe_load(match.group(1)) or {}
+        except yaml.YAMLError as exc:
+            raise MarkdownInputError(f"{path}: invalid front matter: {exc}") from None
+        if not isinstance(meta, dict):
+            raise MarkdownInputError(f"{path}: front matter must be a key: value mapping")
     meta = {_key(str(k)): v for k, v in meta.items()}
-    body = raw[match.end():]
+    body = raw[match.end():] if match else raw
+    if not body.strip():
+        raise MarkdownInputError(f"{path}: the file has no text after the settings block")
     title, sections = _parse_sections(body)
     kind = str(meta.get("format") or "").strip().lower()
     if not kind:

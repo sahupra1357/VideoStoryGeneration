@@ -372,9 +372,12 @@ def from_md(
     load_settings(ROOT)
     try:
         doc = load_markdown_input(source)
-        project = doc.project_id
+        project, project_origin = doc.resolve_project_id()
     except MarkdownInputError as exc:
         raise typer.BadParameter(str(exc)) from None
+    if project_origin != "front matter":
+        console.print(f"[cyan]Project ID[/cyan] {project} (from the {project_origin}; "
+                      "set project_id at the top of the file to choose your own)")
     destination = output or ROOT / "input" / f"{project.lower()}_production_manifest.json"
     record_path = destination.with_name(f"{destination.stem}.source.json")
     record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.is_file() else {}

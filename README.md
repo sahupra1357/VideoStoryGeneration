@@ -30,7 +30,22 @@ uv run video-studio from-md --input input/examples/script_example.md --fixture  
 uv run video-studio from-md --input input/examples/brief_example.md --mode balanced   # real Modal run
 ```
 
-Two formats are accepted. Both start with a YAML front-matter block that must set `project_id`:
+Two formats are accepted. Both can start with an optional settings block (front matter) between two `---` lines, for example `project_id`, `mode` or `duration`. A brief can also be plain English with no settings block at all:
+
+```markdown
+A short video about how the moon has no light of its own and still lights up the night.
+Calm and hopeful. End on the line "Reflect what you were given."
+```
+
+**Project ID.** `project_id` names the video: its manifest file, its `output/<project_id>/` folder, and what `status`, `resume` and `regenerate` refer to. If you don't set it, it is derived and printed in this order:
+
+1. the file name: `input/moon_story.md` becomes `MOON_STORY`;
+2. the `# Title` heading, when the file name is generic (`brief.md`, `idea.md`, `story.md`, `notes.md` and similar);
+3. the first words of the text.
+
+An ID you set yourself must start with a capital letter and use only capitals, digits and underscores. A derived ID that starts with a digit gets a `VID_` prefix. Give each video a distinct file name, or set `project_id` yourself, so that two videos never share an ID.
+
+The formats compare as follows:
 
 | | Format A: brief | Format B: script |
 |---|---|---|

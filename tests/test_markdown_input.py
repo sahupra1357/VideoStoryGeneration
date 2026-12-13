@@ -92,10 +92,41 @@ def test_rejects_scene_without_duration(root: Path, tmp_path: Path):
         build_script_manifest(load_markdown_input(source), load_style(root))
 
 
-def test_rejects_markdown_without_front_matter(tmp_path: Path):
-    source = tmp_path / "plain.md"
-    source.write_text("# Just a title\n", encoding="utf-8")
-    with pytest.raises(MarkdownInputError, match="front matter"):
+def test_plain_english_brief_needs_no_settings_block(tmp_path: Path):
+    source = tmp_path / "moon_story.md"
+    source.write_text("A short video about the moon reflecting light it does not own.\n",
+                      encoding="utf-8")
+    doc = load_markdown_input(source)
+    assert doc.kind == "brief"
+    assert doc.meta == {}
+    assert doc.resolve_project_id() == ("MOON_STORY", "file name")
+
+
+def test_project_id_falls_back_to_title_then_text_for_generic_file_names(tmp_path: Path):
+    titled = tmp_path / "brief.md"
+    titled.write_text("# The Moon's Borrowed Light\nIdea text.\n", encoding="utf-8")
+    assert load_markdown_input(titled).resolve_project_id() == (
+        "THE_MOON_S_BORROWED_LIGHT", "title")
+    untitled = tmp_path / "idea.md"
+    untitled.write_text("2 lighthouses facing each other across a bay at night\n",
+                        encoding="utf-8")
+    assert load_markdown_input(untitled).resolve_project_id() == (
+        "VID_2_LIGHTHOUSES_FACING_EACH_OTHER_ACROSS", "text")
+
+
+def test_explicit_project_id_wins_and_must_be_valid(tmp_path: Path):
+    source = tmp_path / "moon_story.md"
+    source.write_text("---\nproject_id: CNP_T08_001\n---\nIdea.\n", encoding="utf-8")
+    assert load_markdown_input(source).resolve_project_id() == ("CNP_T08_001", "front matter")
+    source.write_text("---\nproject_id: moon story\n---\nIdea.\n", encoding="utf-8")
+    with pytest.raises(MarkdownInputError, match="capital"):
+        load_markdown_input(source).resolve_project_id()
+
+
+def test_rejects_empty_markdown(tmp_path: Path):
+    source = tmp_path / "empty.md"
+    source.write_text("---\nmode: economy\n---\n\n", encoding="utf-8")
+    with pytest.raises(MarkdownInputError, match="no text"):
         load_markdown_input(source)
 
 
@@ -161,3 +192,17 @@ def test_cli_from_md_asks_before_billable_run(tmp_path: Path, monkeypatch):
     accepted = CliRunner().invoke(cli.app, [*args, "--yes"])
     assert accepted.exit_code == 0, accepted.output
     assert calls[0]["mode"] == "balanced" and calls[0]["fixture"] is False
+
+
+def test_cli_from_md_reports_derived_project_id(tmp_path: Path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(cli, "produce", lambda **kwargs: calls.append(kwargs))
+    source = tmp_path / "seed_story.md"
+    source.write_text((EXAMPLES / "script_example.md").read_text().replace(
+        "project_id: CNP_T07_001\n", ""), encoding="utf-8")
+    output = tmp_path / "seed.json"
+    result = CliRunner().invoke(cli.app, ["from-md", "--input", str(source), "--output",
+                                          str(output), "--generate-only"])
+    assert result.exit_code == 0, result.output
+    assert "SEED_STORY" in result.output and "file name" in result.output
+    assert json.loads(output.read_text())["project_id"] == "SEED_STORY"
